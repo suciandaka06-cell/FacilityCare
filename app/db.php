@@ -1,4 +1,3 @@
-
 <?php
 // Mengambil pengaturan koneksi dari Docker
 $host = getenv('DB_HOST') ?: 'database';
@@ -20,4 +19,3 @@ try {
 } catch (PDOException $e) {
     die("Koneksi database gagal: " . $e->getMessage());
 }
-?>
