@@ -1,0 +1,33 @@
+
+services:
+  # Web Server PHP dan Apache
+  web:
+    build: .
+    container_name: facilitycare_web
+    ports:
+      - "8080:80"
+    environment:
+      DB_HOST: database
+      DB_NAME: ${MYSQL_DATABASE}
+      DB_USER: root
+      DB_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+    depends_on:
+      - database
+    restart: unless-stopped
+
+  # Database Server MySQL
+  database:
+    image: mysql:8.0
+    container_name: facilitycare_db
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+    ports:
+      - "3307:3306"
+    volumes:
+      - facilitycare_data:/var/lib/mysql
+      - ./database/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    restart: unless-stopped
+
+volumes:
+  facilitycare_data:
